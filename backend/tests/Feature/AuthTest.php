@@ -74,6 +74,9 @@ class AuthTest extends TestCase
     public function test_access_denied_without_token(): void
     {
         $this->getJson('/api/v1/auth/me')->assertUnauthorized();
+        $this->getJson('/api/v1/cases')->assertUnauthorized();
+        $this->getJson('/api/v1/ratings')->assertUnauthorized();
+        $this->getJson('/api/v1/branches')->assertUnauthorized();
     }
 
     public function test_logout_revokes_token(): void

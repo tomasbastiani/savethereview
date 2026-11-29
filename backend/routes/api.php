@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BranchController;
+use App\Http\Controllers\Api\CaseController;
 use App\Http\Controllers\Api\CompanyController;
 use App\Http\Controllers\Api\FeedbackReasonController;
 use App\Http\Controllers\Api\PublicRatingController;
+use App\Http\Controllers\Api\RatingController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +28,12 @@ Route::prefix('v1')->group(function () {
 
         // --- Owner and manager (filtered by permissions) ------------------
         Route::get('/feedback-reasons', [FeedbackReasonController::class, 'index']);
+        Route::get('/ratings', [RatingController::class, 'index']);
+        Route::get('/cases', [CaseController::class, 'index']);
+        Route::get('/cases/{case}', [CaseController::class, 'show']);
+        Route::post('/cases/{case}/notes', [CaseController::class, 'addNote']);
+        Route::patch('/cases/{case}/status', [CaseController::class, 'changeStatus']);
+        Route::patch('/cases/{case}/assign', [CaseController::class, 'assign']);
 
         // --- Owner only ---------------------------------------------------
         Route::middleware('role:owner')->group(function () {
