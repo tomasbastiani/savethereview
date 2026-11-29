@@ -49,7 +49,7 @@ class User extends Authenticatable
     /** @return array<int> */
     public function branchIds(): array
     {
-        return $this->branches()->pluck('branches.id')->all();
+        return $this->branches()->pluck('branches.id')->map(fn ($id) => (int) $id)->all();
     }
 
     public function canAccessBranch(int $branchId): bool

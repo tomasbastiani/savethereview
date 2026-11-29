@@ -22,6 +22,7 @@ class Rating extends Model
     protected $hidden = ['ip_hash'];
 
     protected $casts = [
+        'branch_id' => 'integer',
         'score' => 'integer',
         'contact_consent' => 'boolean',
         'is_low' => 'boolean',

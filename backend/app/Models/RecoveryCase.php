@@ -31,6 +31,9 @@ class RecoveryCase extends Model
     ];
 
     protected $casts = [
+        'branch_id' => 'integer',
+        'rating_id' => 'integer',
+        'assigned_user_id' => 'integer',
         'first_response_at' => 'datetime',
         'resolved_at' => 'datetime',
         'escalated_at' => 'datetime',

@@ -31,6 +31,11 @@ trait BelongsToCompany
         });
     }
 
+    public function initializeBelongsToCompany(): void
+    {
+        $this->mergeCasts(['company_id' => 'integer']);
+    }
+
     public function company(): BelongsTo
     {
         return $this->belongsTo(Company::class);
