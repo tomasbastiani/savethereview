@@ -21,20 +21,24 @@ Instrucciones para el agente que construye y mantiene esta app.
 - Frontend: componentes standalone, signals, servicios por recurso, interceptor de token, guards por rol, Angular Material.
 - Formato: `./vendor/bin/pint` en PHP y ESLint en Angular antes de cada commit.
 
-## Comandos útiles (completar al instalar)
+## Comandos útiles
+Versiones: Laravel 9 (PHP 8.0.15 de XAMPP en `E:\xampp`) y Angular 17 (Node 20.11.0). Ver README, sección "Decisiones".
 ```
 # backend
 cd backend
-php artisan serve
-php artisan queue:work
-php artisan schedule:work
-php artisan test
-php artisan migrate:fresh --seed
+php artisan serve                 # API en http://localhost:8000
+php artisan queue:work            # mails (cola database)
+php artisan schedule:work         # escalamiento cada 5 min
+php artisan cases:escalate        # escalar a mano
+php artisan test                  # SQLite en memoria
+php artisan migrate:fresh --seed  # datos de demo
+./vendor/bin/pint
 
 # frontend
 cd frontend
-ng serve
-ng test
+npx ng serve                      # http://localhost:4200 con proxy /api
+npx ng test --watch=false --browsers=ChromeHeadless
+npx ng lint
 ```
 
 ## Definición de terminado (por etapa)

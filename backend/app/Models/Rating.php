@@ -24,6 +24,7 @@ class Rating extends Model
     protected $casts = [
         'branch_id' => 'integer',
         'score' => 'integer',
+        'feedback_reason_id' => 'integer',
         'contact_consent' => 'boolean',
         'is_low' => 'boolean',
     ];

@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
+import { SKIP_ERROR_TOAST } from './interceptors';
 import { Observable, map, of } from 'rxjs';
 import { BranchRef, CaseStatus, Paginated, Rating, RecoveryCase } from './models';
 import { toParams } from './api.service';
@@ -45,7 +46,8 @@ export class CasesService {
   }
 
   get(id: number): Observable<CaseDetail> {
-    return this.http.get<CaseDetail>(`${this.base}/${id}`);
+    // The detail page shows its own "not found" state.
+    return this.http.get<CaseDetail>(`${this.base}/${id}`, { context: new HttpContext().set(SKIP_ERROR_TOAST, true) });
   }
 
   addNote(id: number, body: string): Observable<CaseDetail> {
