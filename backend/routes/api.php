@@ -4,11 +4,17 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BranchController;
 use App\Http\Controllers\Api\CompanyController;
 use App\Http\Controllers\Api\FeedbackReasonController;
+use App\Http\Controllers\Api\PublicRatingController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     Route::get('/health', fn () => response()->json(['status' => 'ok', 'app' => config('app.name')]));
+
+    // --- Public (no auth) ---------------------------------------------------
+    Route::get('/public/branches/{token}', [PublicRatingController::class, 'show']);
+    Route::post('/public/branches/{token}/ratings', [PublicRatingController::class, 'store'])
+        ->middleware('throttle:public-ratings');
 
     // --- Auth -------------------------------------------------------------
     Route::post('/auth/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
