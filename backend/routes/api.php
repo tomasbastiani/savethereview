@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BranchController;
 use App\Http\Controllers\Api\CaseController;
 use App\Http\Controllers\Api\CompanyController;
+use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\FeedbackReasonController;
 use App\Http\Controllers\Api\PublicRatingController;
 use App\Http\Controllers\Api\RatingController;
@@ -34,6 +35,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/cases/{case}/notes', [CaseController::class, 'addNote']);
         Route::patch('/cases/{case}/status', [CaseController::class, 'changeStatus']);
         Route::patch('/cases/{case}/assign', [CaseController::class, 'assign']);
+        Route::get('/dashboard', DashboardController::class);
 
         // --- Owner only ---------------------------------------------------
         Route::middleware('role:owner')->group(function () {
