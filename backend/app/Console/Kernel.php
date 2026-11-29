@@ -14,7 +14,9 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')->hourly();
+        $schedule->command('cases:escalate')
+            ->cron(config('savethereview.escalation_schedule_cron'))
+            ->withoutOverlapping();
     }
 
     /**
