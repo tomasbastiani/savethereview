@@ -7,11 +7,10 @@
 
 ## 0. Reglas que no se negocian
 
-1. **No se usa Thalamus Core, el SDK de Thalamus ni ningún servicio de Thalamus.** No hay integraciones con ellos, ni MCP `thalamus-docs`, ni `doc.thalamus.global`. Si algún documento del brainstorm (`contexto-brainstorm-thalamus.md`, `arquitectura-final-*.md`, `profundizacion-*.md`) dice lo contrario, **no aplica**: no lo uses como guía. Todo se desarrolla nativamente con el stack de este documento.
-2. **Nada de review gating.** La invitación a dejar reseña pública (Google) se muestra **igual a todos**, sin importar el puntaje. **Nunca se ofrece incentivo** a cambio de una reseña pública. El puntaje solo decide si se abre un caso interno de recuperación. Tiene que haber un test que lo verifique (ver 9.2).
-3. **Trabajá en el entorno local** (XAMPP en Windows) y en la carpeta indicada en la sección 2. No toques nada fuera de esa carpeta, salvo crear la base de datos nueva.
-4. **Construí la app completa siguiendo las etapas de la sección 10** sin pedir confirmación entre etapas. Hacé un commit de git al terminar cada una. Pará y preguntá solo si estás bloqueado (por ejemplo, MySQL apagado o una versión de PHP incompatible).
-5. Los valores de configuración que este documento marca como "por defecto" pueden cambiar después: **no los hardcodees**, ponelos en configuración o en la base.
+1. **Nada de review gating.** La invitación a dejar reseña pública (Google) se muestra **igual a todos**, sin importar el puntaje. **Nunca se ofrece incentivo** a cambio de una reseña pública. El puntaje solo decide si se abre un caso interno de recuperación. Tiene que haber un test que lo verifique (ver 9.2).
+2. **Trabajá en el entorno local** (XAMPP en Windows) y en la carpeta indicada en la sección 2. No toques nada fuera de esa carpeta, salvo crear la base de datos nueva.
+3. **Construí la app completa siguiendo las etapas de la sección 10** sin pedir confirmación entre etapas. Hacé un commit de git al terminar cada una. Pará y preguntá solo si estás bloqueado (por ejemplo, MySQL apagado o una versión de PHP incompatible).
+4. Los valores de configuración que este documento marca como "por defecto" pueden cambiar después: **no los hardcodees**, ponelos en configuración o en la base.
 
 ## 1. Qué es la app
 
@@ -282,4 +281,3 @@ Enviar calificaciones con puntaje 1 y 5 a la misma sucursal y verificar que **la
 - IA y análisis de sentimiento.
 - Pagos y facturación.
 - Subida de archivos o fotos.
-- Cualquier cosa de Thalamus Core o su SDK.
