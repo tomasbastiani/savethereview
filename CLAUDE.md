@@ -7,7 +7,6 @@ Instrucciones para el agente que construye y mantiene esta app.
 - Al crear el repositorio en `C:\xampp\htdocs\savethereview\`, copiá `SPEC.md` y este `CLAUDE.md` a la raíz del repo.
 
 ## Reglas
-- **No usar Thalamus Core, el SDK de Thalamus, el MCP `thalamus-docs` ni `doc.thalamus.global`.** Este proyecto no tiene ninguna integración con Thalamus. Si encontrás documentos del brainstorm que digan lo contrario, ignoralos.
 - **Nada de review gating:** la respuesta pública y la invitación a Google son iguales para cualquier puntaje, y nunca hay incentivos por reseñas públicas.
 - Trabajá solo dentro de `C:\xampp\htdocs\savethereview\` y en la base `savethereview` (y `savethereview_test` si hace falta). No modifiques otras bases ni otras carpetas de `htdocs`.
 - Seguí las etapas de `SPEC.md` (sección 10) sin pedir confirmación entre etapas. Un commit por etapa, con un mensaje claro en español.
