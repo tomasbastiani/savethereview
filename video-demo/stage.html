@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- Escenario para las partes que no son pantallas de la app: el QR en la mesa, el teléfono del cliente
+     y la bandeja de entrada del encargado. tour.js lo sirve y cambia de escena con window.stage.* -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SaveTheReview</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+  body { background: radial-gradient(900px 600px at 12% 0%, #fde68a55 0%, transparent 60%),
+                     radial-gradient(900px 700px at 100% 100%, #fbcfe855 0%, transparent 55%),
+                     linear-gradient(135deg, #fff7ed, #fdf2f8); }
+  .scene { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+  .scene.on { opacity: 1; pointer-events: auto; }
+
+  /* Escena del cliente: cartel con el QR + teléfono */
+  #cliente { display: flex; align-items: center; justify-content: center; gap: 110px; padding-right: 520px; }
+  .tent { width: 330px; padding: 34px 30px 30px; border-radius: 26px; background: #fff; text-align: center;
+          box-shadow: 0 30px 70px rgba(120, 53, 15, .18); transform: rotate(-3deg); transition: transform .8s, opacity .8s; }
+  .tent .brand { font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #b45309; }
+  .tent h2 { margin: 10px 0 4px; font-size: 26px; font-weight: 800; color: #1f2937; }
+  .tent .suc { color: #6b7280; font-size: 15px; margin-bottom: 18px; }
+  .tent .qr { width: 220px; height: 220px; margin: 0 auto 16px; }
+  .tent .qr svg { width: 100%; height: 100%; }
+  .tent .cta { font-size: 17px; font-weight: 600; color: #be185d; }
+  .tent.away { transform: rotate(-3deg) translateX(-40px); opacity: .35; }
+  .phone { position: relative; width: 410px; height: 830px; padding: 16px; border-radius: 58px; background: #0f172a;
+           box-shadow: 0 40px 90px rgba(15, 23, 42, .35), inset 0 0 0 2px #334155; }
+  .phone::before { content: ''; position: absolute; top: 26px; left: 50%; width: 110px; height: 28px; margin-left: -55px;
+                   border-radius: 20px; background: #0f172a; z-index: 2; }
+  .phone .screen { width: 100%; height: 100%; border-radius: 44px; overflow: hidden; background: #fff; }
+  .phone iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .phone .camera { position: absolute; inset: 16px; border-radius: 44px; overflow: hidden; display: flex; align-items: center;
+                   justify-content: center; background: #111827; transition: opacity .6s; }
+  .phone .camera .frame { width: 230px; height: 230px; border: 4px solid rgba(255,255,255,.85); border-radius: 26px; position: relative; }
+  .phone .camera .frame::after { content: ''; position: absolute; left: 12px; right: 12px; height: 3px; top: 10%; background: #f472b6;
+                                 box-shadow: 0 0 14px #f472b6; animation: scan 1.4s ease-in-out infinite alternate; }
+  .phone .camera .qr { width: 190px; height: 190px; position: absolute; inset: 16px; opacity: .9; }
+  .phone .camera .qr svg { width: 100%; height: 100%; }
+  .phone .camera .hint { position: absolute; bottom: 120px; color: #fff; font-size: 17px; font-weight: 600; }
+  .phone .camera.off { opacity: 0; pointer-events: none; }
+  @keyframes scan { to { top: 86% } }
+
+  /* Escena del mail */
+  #mail { display: flex; align-items: center; justify-content: center; padding-right: 520px; }
+  .win { width: 900px; height: 720px; border-radius: 18px; background: #fff; overflow: hidden; display: flex; flex-direction: column;
+         box-shadow: 0 40px 90px rgba(15, 23, 42, .25); }
+  .win .bar { height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 18px; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; }
+  .win .bar i { width: 12px; height: 12px; border-radius: 50%; background: #f87171; }
+  .win .bar i:nth-child(2) { background: #fbbf24; } .win .bar i:nth-child(3) { background: #34d399; }
+  .win .bar span { margin-left: 14px; font-size: 14px; color: #64748b; font-weight: 600; }
+  .win .body { flex: 1; display: flex; min-height: 0; }
+  .win .list { width: 280px; border-right: 1px solid #e2e8f0; padding: 10px 0; }
+  .win .item { padding: 14px 18px; border-left: 3px solid transparent; }
+  .win .item b { display: block; font-size: 14px; color: #0f172a; }
+  .win .item span { display: block; font-size: 13px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .win .item.new { background: #fdf2f8; border-left-color: #db2777; }
+  .win .read { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .win .head { padding: 18px 24px; border-bottom: 1px solid #e2e8f0; }
+  .win .head h3 { margin: 0 0 6px; font-size: 19px; color: #0f172a; }
+  .win .head div { font-size: 13px; color: #64748b; }
+  .win iframe { flex: 1; border: 0; width: 100%; }
+</style>
+</head>
+<body>
+  <section id="cliente" class="scene">
+    <div class="tent" id="tent">
+      <div class="brand">Parrilla Don Tito</div>
+      <h2>¿Cómo te atendimos?</h2>
+      <div class="suc">Sucursal Palermo</div>
+      <div class="qr" id="qr1"></div>
+      <div class="cta">Escaneá y contanos</div>
+    </div>
+    <div class="phone">
+      <div class="screen"><iframe id="phone" title="Pantalla del cliente"></iframe></div>
+      <div class="camera" id="camera">
+        <div class="frame"><div class="qr" id="qr2"></div></div>
+        <div class="hint">Apuntá al código QR</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mail" class="scene">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><span>Correo · paula@parrilladontito.com.ar</span></div>
+      <div class="body">
+        <div class="list">
+          <div class="item new"><b>SaveTheReview</b><span id="mail-subject-list"></span></div>
+          <div class="item"><b>Proveedor de carnes</b><span>Pedido de la semana confirmado</span></div>
+          <div class="item"><b>Tito Fernández</b><span>Horarios del fin de semana</span></div>
+          <div class="item"><b>Banco</b><span>Resumen de cuenta disponible</span></div>
+        </div>
+        <div class="read">
+          <div class="head"><h3 id="mail-subject"></h3><div>De: SaveTheReview &lt;no-reply@savethereview.test&gt; · hace un momento</div></div>
+          <iframe id="mail-body" title="Mail"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+  window.stage = {
+    show(id) { document.querySelectorAll('.scene').forEach((s) => s.classList.toggle('on', s.id === id)); },
+    qr(svg) { document.getElementById('qr1').innerHTML = svg; document.getElementById('qr2').innerHTML = svg; },
+    openPhone(url) {
+      document.getElementById('phone').src = url;
+      document.getElementById('camera').classList.add('off');
+      document.getElementById('tent').classList.add('away');
+    },
+    mail(subject, html) {
+      document.getElementById('mail-subject').textContent = subject;
+      document.getElementById('mail-subject-list').textContent = subject;
+      document.getElementById('mail-body').srcdoc = html;
+    },
+  };
+</script>
+</body>
+</html>

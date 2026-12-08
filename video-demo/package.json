@@ -1,0 +1,9 @@
+{
+  "name": "savethereview-video-demo",
+  "private": true,
+  "description": "Graba el video de demostración de SaveTheReview con Playwright y lo compone en MP4",
+  "dependencies": {
+    "mp4-muxer": "^5.1.3",
+    "playwright-core": "^1.55.0"
+  }
+}
